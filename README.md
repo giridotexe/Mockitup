@@ -1,6 +1,6 @@
 # mockitup
 
-A T-shirt mockup generator: design on a 2D sewing pattern and see it live in 3D.
+A clothing mockup generator: design on a 2D sewing pattern and see it live in 3D.
 
 ## Run it (Windows)
 
