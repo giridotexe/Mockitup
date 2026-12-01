@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mockitup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Pacifico&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">m</span><b id="brand">mockitup</b></div>
+  <div class="title"><span>T-SHIRT</span><small>Crew neck</small></div>
+  <nav class="seg" id="layout">
+    <button data-v="pattern">Sewing pattern</button><button data-v="split" class="on">Split</button><button data-v="three">3D</button>
+  </nav>
+  <div class="actions">
+    <button id="theme" title="Light / dark">◐</button>
+    <button id="undo" title="Undo (Ctrl+Z)">↶</button>
+    <button id="redo" title="Redo (Ctrl+Y)">↷</button>
+    <button id="new">New</button><button id="open">Open</button><button id="save">Save</button>
+    <button id="snapshot" class="outline">3D snapshot</button>
+    <button id="export" class="primary">Export</button>
+  </div>
+</header>
+
+<main data-layout="split">
+  <section id="patternPane">
+    <div class="bar"><b>Sewing pattern</b><small>4 pieces</small></div>
+    <div class="stage">
+      <canvas id="pattern"></canvas>
+      <div class="tools">
+        <button data-tool="select" class="on" title="Select (V)">➤</button>
+        <button data-tool="pan" title="Pan (H)">✋</button>
+        <button id="toolImage" title="Add image">▣</button>
+        <button id="toolText" title="Add text">T</button>
+        <button id="toolShape" title="Add shape">□</button>
+        <hr>
+        <button data-unit="mm">mm</button><button data-unit="cm" class="on">cm</button><button data-unit="in">in</button>
+      </div>
+      <div class="zoom"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button><button id="fit">Fit</button></div>
+    </div>
+  </section>
+
+  <section id="threePane">
+    <div class="bar"><b>3D Preview</b>
+      <div class="seg" id="views"><button data-v="front">Front</button><button data-v="back">Back</button><button data-v="side">Side</button></div>
+    </div>
+    <div class="stage" id="backdrop">
+      <div id="three"></div>
+      <div class="hint">Drag to rotate · scroll to zoom</div>
+      <button class="float" id="resetView">⟲ Reset view</button>
+    </div>
+  </section>
+
+  <aside>
+    <div class="tabs"><button data-tab="design" class="on">Design</button><button data-tab="scene">Scene</button></div>
+    <div id="design" class="tab">
+      <h3>Artwork</h3><p>Add an image or text</p>
+      <div class="two"><button class="outline" id="addImage">▣ Image</button><button class="outline" id="addText">T Text</button></div>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+      <hr>
+      <h3>Layers</h3><ul id="layers"></ul>
+      <div id="inspector" hidden>
+        <div id="textFields">
+          <label>Text<textarea id="text" rows="2"></textarea></label>
+          <label>Font<select id="font"></select></label>
+        </div>
+        <label id="inkRow">Ink colour<input type="color" id="ink"></label>
+        <label>Width (cm)<input type="number" id="width" min="1" max="150" step="0.5"></label>
+        <label>Rotation (°)<input type="number" id="rotation" min="-180" max="180"></label>
+        <label>Piece<select id="piece"></select></label>
+        <div class="two"><button class="outline" id="centre">Centre</button><button class="outline" id="duplicate">Duplicate</button></div>
+      </div>
+      <hr>
+      <h3>Fabric</h3><div id="swatches"></div>
+      <label>Custom<input type="color" id="color"></label>
+      <label>Gradient<input type="checkbox" id="gradient"></label>
+      <label id="color2Row">Second colour<input type="color" id="color2"></label>
+      <label>Collar<input type="color" id="collar"></label>
+      <button class="link" id="matchCollar">Match collar to fabric</button>
+      <hr>
+      <h3>Appearance</h3><label>Material<select id="material"></select></label>
+    </div>
+    <div id="scene" class="tab" hidden>
+      <h3>Scene</h3>
+      <label>Background<input type="color" id="background"></label>
+      <label>Light<input type="range" id="light" min="0.4" max="1.6" step="0.05" value="1"></label>
+      <label>Auto-rotate<input type="checkbox" id="spin"></label>
+      <label>Show hanger<input type="checkbox" id="hanger" checked></label>
+      <label>Transparent snapshot<input type="checkbox" id="transparent"></label>
+      <hr>
+      <h3>Print files</h3>
+      <label>DPI<select id="dpi"><option>150</option><option>300</option><option>72</option></select></label>
+      <label>Include fabric colour<input type="checkbox" id="withFabric"></label>
+    </div>
+  </aside>
+</main>
+
+<dialog id="openDialog"><h3>Open project</h3><ul id="projects"></ul><form method="dialog"><button class="outline">Close</button></form></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+<script type="module" src="garments-ui.js"></script>
+</body>
+</html>

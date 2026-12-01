@@ -1,0 +1,40 @@
+/* Visual upgrade. Loaded after style.css, so these rules win. */
+:root { --bg: #0e0d14; --panel: #181722; --raised: #242232; --line: #2f2c40; --shadow: 0 12px 32px rgba(0,0,0,.35); }
+:root[data-theme="light"] { --bg: #ecebf5; --panel: #ffffff; --raised: #f0eef9; --line: #e0dcee; --shadow: 0 10px 28px rgba(60,40,120,.12); }
+body { background: radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent) 20%, transparent), transparent), var(--bg); }
+button { transition: background .15s, transform .15s, box-shadow .15s, border-color .15s; }
+button:active:not(:disabled) { transform: scale(.96); }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.on, .primary, .primary:hover { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent), #e455c8 45%)); color: #fff; box-shadow: 0 5px 16px color-mix(in srgb, var(--accent) 40%, transparent); }
+header { background: transparent; border: 0; padding: 12px 16px 8px; }
+.logo { background: linear-gradient(135deg, var(--accent), #e455c8); box-shadow: 0 5px 16px color-mix(in srgb, var(--accent) 45%, transparent); }
+.brand b { letter-spacing: -.5px; }
+.seg { background: var(--panel); border: 1px solid var(--line); }
+
+#garments { display: flex; gap: 8px; margin: 0 16px 10px; padding: 8px; overflow-x: auto; flex-shrink: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
+#garments button { flex: 1; min-width: 104px; display: flex; align-items: center; justify-content: center; gap: 9px; height: 46px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; font-size: 13px; }
+#garments button:hover:not(.on) { border-color: var(--accent); transform: translateY(-1px); }
+#garments button.on { border-color: transparent; }
+svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+main { gap: 10px; padding: 0 16px 16px; }
+section, aside { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+aside { overflow-y: auto; scrollbar-width: thin; }
+.bar { height: 54px; }
+.bar b { color: var(--text); }
+.bar b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: var(--accent); }
+.bar .seg, .tabs { background: var(--panel); }
+#pattern { background: var(--bg); }
+.tools, .zoom, .hint, .float { background: color-mix(in srgb, var(--panel) 82%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.tools button { display: grid; place-items: center; }
+.tools svg { width: 19px; height: 19px; }
+#backdrop { background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.85), transparent 62%), linear-gradient(transparent 76%, rgba(50,30,100,.13)), var(--backdrop); }
+h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
+.tab { gap: 12px; }
+.two .outline { background: var(--raised); height: 44px; font-weight: 600; }
+.two .outline:hover { border-color: var(--accent); }
+#layers li { background: var(--raised); }
+#swatches { display: grid; grid-template-columns: repeat(7, 1fr); }
+#swatches button:hover { transform: scale(1.12); }
+select, textarea, input[type=number] { border-radius: 10px; }
+@media (max-width: 1000px) { body { height: auto; } aside { overflow: visible; } }
