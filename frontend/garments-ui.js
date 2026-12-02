@@ -1,6 +1,7 @@
 // The clothing picker bar, plus the nicer toolbar icons.
 import { GARMENTS, PIECES, garment, useGarment } from "./garment.js";
 import { store, onChange, commit } from "./state.js";
+import { CONFIG } from "./config.js";
 
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 
@@ -43,6 +44,31 @@ function choose(id) {
   commit();
 }
 
+// ---------- fabric options: denim colours and wash, trouser fit ----------
+const material = document.getElementById("material");
+material.closest("label").insertAdjacentHTML("afterend", `
+  <div id="denimOptions">
+    <label>Denim wash<select id="wash"></select></label>
+    <p>Denim colours</p><div id="denimSwatches" class="swatchrow"></div>
+  </div>
+  <label id="fitRow">Fit<select id="fit-style"></select></label>`);
+const wash = document.getElementById("wash"), fit = document.getElementById("fit-style");
+Object.keys(CONFIG.washes).forEach(name => wash.add(new Option(name)));
+["Slim", "Straight", "Wide"].forEach(name => fit.add(new Option(name)));
+wash.onchange = () => { store.design.wash = wash.value; commit(); };
+fit.onchange = () => { store.design.fit = fit.value; commit(); };
+for (const [name, color] of Object.entries(CONFIG.denimColors)) {
+  const button = Object.assign(document.createElement("button"), { title: name });
+  button.style.background = button.dataset.color = color;
+  button.onclick = () => { store.design.color = color; commit(); };
+  document.getElementById("denimSwatches").append(button);
+}
+// picking denim starts from indigo (runs before the change is saved)
+material.addEventListener("change", () => {
+  if (material.value === "Denim" && !Object.values(CONFIG.denimColors).includes(store.design.color))
+    store.design.color = CONFIG.denimColors.Indigo;
+}, true);
+
 let shown = null;
 function refresh() {
   bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.garment === garment.id));
@@ -57,6 +83,12 @@ function refresh() {
     requestAnimationFrame(() => document.getElementById("fit").click());
   }
   if (layer) select.value = layer.piece;
+  const design = store.design, legs = PIECES[0].shape.kind === "leg";
+  document.getElementById("denimOptions").hidden = design.material !== "Denim";
+  document.getElementById("fitRow").hidden = !legs;
+  wash.value = design.wash ?? "Mid";
+  fit.value = design.fit ?? "Straight";
+  document.querySelectorAll("#denimSwatches button").forEach(b => b.classList.toggle("on", b.dataset.color === design.color));
 }
 onChange(refresh);
 refresh();

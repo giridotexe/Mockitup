@@ -1,5 +1,6 @@
 import { CONFIG } from "./config.js";
 import { PIECES, tracePiece, useGarment } from "./garment.js";
+import { dressPiece } from "./fabrics.js";
 
 export const assets = {};   // asset id -> image data URL
 const images = {};          // asset id -> loaded <img>
@@ -73,6 +74,7 @@ export function paintPiece(ctx, piece) {
   }
   ctx.fillStyle = fill;
   ctx.fillRect(0, 0, piece.w, piece.h);
+  dressPiece(ctx, piece, d);
   for (const l of d.layers) {
     if (l.piece !== piece.id || !l.visible || !images[l.asset]) continue;
     ctx.save();
